@@ -13,3 +13,7 @@ Before launch verify prices, pack sizes, product imagery and mundraflavours@gmai
 Install JDK 21 and double-click Start.cmd or run java backend/Mundra.java. Open http://127.0.0.1:18765/ and stop with Ctrl+C. This loopback server reads backend/products.json on each request. Edit frontend/app.js and frontend/style.css for UI changes. Rebuild and redeploy after edits.
 
 Catalogue entries require unique names, positive integer rupee prices and gram weights, a Whole or Ground type, a note and a CSS background position. Bag quantities are limited to 999 per product and persist only when browser storage is available.
+
+## Vercel
+
+Import the source repository with Root Directory set to ./ and Framework Preset Other. Clear custom build and output overrides. The root vercel.json runs node build.mjs and publishes dist. Deploy the commit containing vercel.json, build.mjs, frontend and backend/products.json. Check /, /products.json and /api/products on the new deployment URL. If only the old URL fails, check the production domain assignment.
