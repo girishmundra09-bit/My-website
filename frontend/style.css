@@ -63,3 +63,7 @@ article{margin-bottom:42px}
 .logo{font-size:8vw}
 sup{font-size:14px}
 }
+
+:focus-visible{outline:3px solid #185baa;outline-offset:3px}
+.row{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
