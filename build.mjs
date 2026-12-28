@@ -28,6 +28,9 @@ let html=read('index.html')
 for (const [name,data] of [['style.css',css],['react.js',read('react.js')],['dom.js',read('dom.js')],['app.js',js]])
   html=html.replace('/'+name,asset(name,data))
 files.set('index.html',html)
+for(const page of ["terms-and-conditions.html","privacy-policy.html","disclaimer.html","about-us.html"]){
+  files.set(page,read(page).replace('/style.css',asset('style.css',css)))
+}
 files.set('products.json',JSON.stringify(products))
 for(const name of ['font-license.txt','react-license.txt']) files.set(name,read(name))
 files.set('_redirects','/api/products /products.json 200\n')

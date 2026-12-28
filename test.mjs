@@ -48,3 +48,14 @@ globalThis.fetch=async()=>({ok:false})
 effects[0]()
 await new Promise(r=>setTimeout(r,5))
 assert.match(draw(),/Try again/)
+
+const infoPages=['terms-and-conditions','privacy-policy','disclaimer','about-us']
+const home=draw()
+for(const page of infoPages){
+  const content=readFileSync('dist/'+page+'.html','utf8')
+  assert.ok(home.includes('/'+page+'.html'))
+  assert.ok(content.includes('<h1>'))
+  assert.ok(content.includes('href="/#shop"'))
+  for(const id of infoPages)assert.ok(content.includes('href="/'+id+'.html"'))
+  assert.ok(existsSync('dist'+content.match(/href="([^"]+[.]css)"/)[1]))
+}

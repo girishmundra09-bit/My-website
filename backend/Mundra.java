@@ -11,6 +11,7 @@ public class Mundra {
    try(e){
     String path=e.getRequestURI().getPath();
     var file=switch(path){
+     case "/terms-and-conditions.html", "/privacy-policy.html", "/disclaimer.html", "/about-us.html" -> Path.of("frontend",path.substring(1));
      case "/" -> Path.of("frontend/index.html");
      case "/api/products" -> Path.of("backend/products.json");
      default -> path.matches("/[a-z]+[.](css|js|png|woff2)") ? Path.of("frontend",path.substring(1)):null;

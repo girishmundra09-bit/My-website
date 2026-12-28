@@ -56,7 +56,7 @@ function App(){
  h('div',{className:'filters'},...['All','Ground','Whole'].map(t=>button(t,()=>choose(t),filter===t?'active':''))),
  status||h('div',{className:'grid'},...products.filter(p=>filter==='All'||p.type===filter).map(p=>h('article',{key:p.name},
  h('div',{className:'photo',style:{backgroundPosition:p.position}}),h('h3',null,p.name),h('p',null,p.note),button('Add to bag  ·  '+p.grams+' g  ·  ₹'+p.price,()=>add(p),'cta')))))),
- h('footer',null,'© Mundra • Sikar, Rajasthan',h('a',{href:mail('Mundra enquiry','')},'mundraflavours@gmail.com')),
+ h('footer',null,'© Mundra • Sikar, Rajasthan',h('nav',{className:'links','aria-label':'Information'},h('a',{href:'/terms-and-conditions.html'},'Terms & Conditions'),h('a',{href:'/privacy-policy.html'},'Privacy Policy'),h('a',{href:'/disclaimer.html'},'Disclaimer'),h('a',{href:'/about-us.html'},'About Us')),h('a',{href:mail('Mundra enquiry','')},'mundraflavours@gmail.com')),
  view&&h('dialog',{'aria-label':view,ref:d=>{if(d&&!d.open)d.showModal()},onCancel:()=>open(''),onClick:e=>{if(e.target===e.currentTarget)open('')}},
  h('section',null,button('×',()=>open(''),'close'),h('h2',null,view),
  view==='Menu'&&h('div',null,nav(),wholesale),
