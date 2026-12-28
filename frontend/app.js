@@ -42,7 +42,7 @@ function App(){
  return h(React.Fragment,null,
  h('aside',null,'✦　 FROM SIKAR, RAJASTHAN　 •　 INDIAN SPICES　 ✦'),
  h('header',null,nav(),button(icon('M2 6h20M2 12h20M2 18h20'),()=>open('Menu'),'mobile'),
- h('a',{href:'#',className:'logo'},'Mundra',h('sup',null,'✳')),
+ h('a',{href:'#',className:'logo'},h('img',{src:'/logo.png',alt:'Mundra',width:480,height:162})),
  h('div',{className:'actions'},wholesale,h('button',{'aria-label':'Search',onClick:()=>open('Search')},search),button([bag,' ('+selected.reduce((s,p)=>s+count(p),0)+')'],()=>open('Your bag')))),
  h('main',null,h('section',{className:'hero'},
  h('div',{className:'intro'},
